@@ -3,7 +3,7 @@
 The Signal of the Listener Nexus's ordinary socket: the nine inputs a client sends to toggle, cancel, recall, retranscribe, list and watch recordings, and the output that answers each.
 
 Every type is generated from `ethos/ordinary.ethos` by the pinned Ethos Zero
-41.0.1 into `src/generated.rs`; `build.rs` regenerates it during every Cargo or Nix build, compares the bytes
+41.0.0 into `src/generated.rs`; `build.rs` regenerates it during every Cargo or Nix build, compares the bytes
 and requires an empty typed omission list. `ETHOS` is the
 authored source. The values the contract carries (`JobId`, `Text`, `Options`,
 `JobState`, `Past`, `UnknownBackend`) are imported from `listener-library`;
