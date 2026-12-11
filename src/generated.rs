@@ -2,33 +2,51 @@
     dead_code,
     non_camel_case_types,
     non_snake_case,
+    unused_extern_crates,
     clippy::type_complexity
 )]
 #[rustfmt::skip]
+extern crate alloc;
+#[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum JobChange {
     JobState(listener_library::JobState),
     Forgotten(listener_library::JobId),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Toggling {
     Began(listener_library::JobId),
     Ended(listener_library::JobId),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub struct NoSuchJob(pub listener_library::JobId);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub struct NoAudio(pub listener_library::JobId);
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Input {
     Toggle,
     ToggleCustom(listener_library::Options),
@@ -42,7 +60,10 @@ pub enum Input {
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Refused_Data {
     NothingRecording,
     NothingKept,
@@ -56,7 +77,10 @@ pub enum Refused_Data {
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
-#[cfg_attr(feature = "datom", derive(datom_codec::Datomizable, datom_codec::Composing))]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Output {
     Toggled(Toggling),
     CustomToggled(Toggling),
@@ -64,45 +88,45 @@ pub enum Output {
     Recalled(listener_library::Text),
     JobRecalled(listener_library::Text),
     Retranscribing(listener_library::JobId),
-    JobsListed(std::vec::Vec<listener_library::JobState>),
-    HistoryListed(std::vec::Vec<listener_library::Past>),
-    Subscribed(signal::Frame<std::vec::Vec<listener_library::JobState>, JobChange>),
+    JobsListed(alloc::vec::Vec<listener_library::JobState>),
+    HistoryListed(alloc::vec::Vec<listener_library::Past>),
+    Subscribed(signal::Frame<alloc::vec::Vec<listener_library::JobState>, JobChange>),
     Refused(Refused_Data),
 }
 #[rustfmt::skip]
 #[allow(clippy::large_enum_variant)]
 pub enum Answer {
     Once(Output),
-    Subscribed(signal::Stream<std::vec::Vec<listener_library::JobState>, JobChange>),
+    Subscribed(signal::Stream<alloc::vec::Vec<listener_library::JobState>, JobChange>),
 }
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
 pub trait Answering {
-    fn toggle(&self) -> std::result::Result<Toggling, Output>;
+    fn toggle(&self) -> core::result::Result<Toggling, Output>;
     fn toggle_custom(
         &self,
         options: &listener_library::Options,
-    ) -> std::result::Result<Toggling, Output>;
-    fn cancel(&self) -> std::result::Result<listener_library::JobId, Output>;
-    fn recall(&self) -> std::result::Result<listener_library::Text, Output>;
+    ) -> core::result::Result<Toggling, Output>;
+    fn cancel(&self) -> core::result::Result<listener_library::JobId, Output>;
+    fn recall(&self) -> core::result::Result<listener_library::Text, Output>;
     fn recall_job(
         &self,
         job_id: &listener_library::JobId,
-    ) -> std::result::Result<listener_library::Text, Output>;
+    ) -> core::result::Result<listener_library::Text, Output>;
     fn retranscribe(
         &self,
         job_id: &listener_library::JobId,
-    ) -> std::result::Result<listener_library::JobId, Output>;
+    ) -> core::result::Result<listener_library::JobId, Output>;
     fn jobs(
         &self,
-    ) -> std::result::Result<std::vec::Vec<listener_library::JobState>, Output>;
+    ) -> core::result::Result<alloc::vec::Vec<listener_library::JobState>, Output>;
     fn history(
         &self,
-    ) -> std::result::Result<std::vec::Vec<listener_library::Past>, Output>;
+    ) -> core::result::Result<alloc::vec::Vec<listener_library::Past>, Output>;
     fn subscribe(
         &self,
-    ) -> std::result::Result<
-        signal::Stream<std::vec::Vec<listener_library::JobState>, JobChange>,
+    ) -> core::result::Result<
+        signal::Stream<alloc::vec::Vec<listener_library::JobState>, JobChange>,
         Output,
     >;
 }
