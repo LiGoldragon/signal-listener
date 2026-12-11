@@ -207,13 +207,13 @@ rec {
       };
       "datom-codec" = rec {
         crateName = "datom-codec";
-        version = "0.40.0";
+        version = "0.41.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/datom-codec";
-          rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c";
-          sha256 = "1xp81lq04127p3a145b72g7k43c6j90rwykcnjd7hqn5xypscfga";
+          rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d";
+          sha256 = "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y";
         };
         libName = "datom_codec";
         dependencies = [
@@ -246,8 +246,8 @@ rec {
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/datom-codec";
-          rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c";
-          sha256 = "1xp81lq04127p3a145b72g7k43c6j90rwykcnjd7hqn5xypscfga";
+          rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d";
+          sha256 = "1xky0rb0pp7nllvxskk3a0abm6s2fh5n1j1fxrxa1bqibvnjrw4y";
         };
         procMacro = true;
         libName = "datom_codec_derive";
@@ -316,16 +316,16 @@ rec {
         };
         resolvedDefaultFeatures = [ "default" "std" ];
       };
-      "ethos-zero" = rec {
+      "ethos-zero 41.0.0" = rec {
         crateName = "ethos-zero";
-        version = "36.0.0";
+        version = "41.0.0";
         edition = "2024";
         crateBin = [];
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/ethos-zero";
-          rev = "e6081fccf52a60b8facd8f66b79f733f5e093689";
-          sha256 = "1y2d0jm5gmblnh9k1r2bpbz2fkjimd47vyk781npwv2gzrd9yd60";
+          rev = "ab7a180db70193a0e6cd0a6e4467b49aab977e74";
+          sha256 = "1g3a22h1z564a09y9x4yj54avx2rnny3mzshm1n891m8lz5bwh37";
         };
         libName = "ethos_zero";
         dependencies = [
@@ -333,6 +333,10 @@ rec {
             name = "datom-codec";
             packageId = "datom-codec";
             features = [ "rkyv" ];
+          }
+          {
+            name = "fnv";
+            packageId = "fnv";
           }
           {
             name = "prettyplease";
@@ -367,6 +371,76 @@ rec {
           "default" = [ "datom" ];
         };
         resolvedDefaultFeatures = [ "datom" "default" ];
+      };
+      "ethos-zero 41.0.1" = rec {
+        crateName = "ethos-zero";
+        version = "41.0.1";
+        edition = "2024";
+        crateBin = [];
+        workspace_member = null;
+        src = pkgs.fetchgit {
+          url = "https://github.com/LiGoldragon/ethos-zero";
+          rev = "f7c5925d594e424126fdd999a4c3e02fd92c9671";
+          sha256 = "1sba4n3pl6fvrbq0w2w6cdqmax4rcw7rp22aw9x660hwb2ja1g4p";
+        };
+        libName = "ethos_zero";
+        dependencies = [
+          {
+            name = "datom-codec";
+            packageId = "datom-codec";
+            features = [ "rkyv" ];
+          }
+          {
+            name = "fnv";
+            packageId = "fnv";
+          }
+          {
+            name = "prettyplease";
+            packageId = "prettyplease";
+          }
+          {
+            name = "proc-macro2";
+            packageId = "proc-macro2";
+          }
+          {
+            name = "protos";
+            packageId = "protos";
+            features = [ "rkyv" ];
+          }
+          {
+            name = "quote";
+            packageId = "quote";
+          }
+          {
+            name = "rkyv";
+            packageId = "rkyv";
+            usesDefaultFeatures = false;
+            features = [ "std" "bytecheck" "little_endian" "pointer_width_32" "unaligned" ];
+          }
+          {
+            name = "syn";
+            packageId = "syn 3.0.10";
+            features = [ "full" ];
+          }
+        ];
+        features = {
+          "default" = [ "datom" ];
+        };
+        resolvedDefaultFeatures = [ "datom" "default" ];
+      };
+      "fnv" = rec {
+        crateName = "fnv";
+        version = "1.0.7";
+        edition = "2015";
+        sha256 = "1hc2mcqha06aibcaza94vbi81j6pr9a1bbxrxjfhc91zin8yr7iz";
+        libPath = "lib.rs";
+        authors = [
+          "Alex Crichton <alex@alexcrichton.com>"
+        ];
+        features = {
+          "default" = [ "std" ];
+        };
+        resolvedDefaultFeatures = [ "default" "std" ];
       };
       "futures-channel" = rec {
         crateName = "futures-channel";
@@ -649,13 +723,13 @@ rec {
       };
       "listener-library" = rec {
         crateName = "listener-library";
-        version = "0.3.0";
+        version = "0.3.1";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/listener-library";
-          rev = "4e4d3ca4696b3836d56446fbef347c3ce5dc8a26";
-          sha256 = "1sj242jr45lcxgs9a9shifl4gw8haj6h6m59b1nmy3vmzk6iaa9h";
+          rev = "af72d768f8181f8ba15872e83f4b3a6815c3efa0";
+          sha256 = "1yapjz10yjgvrb22iyjma35h1cjz66676b2anv0sqrhlkr9fvy11";
         };
         libName = "listener_library";
         dependencies = [
@@ -707,7 +781,7 @@ rec {
         buildDependencies = [
           {
             name = "ethos-zero";
-            packageId = "ethos-zero";
+            packageId = "ethos-zero 41.0.1";
           }
         ];
         features = {
@@ -846,13 +920,13 @@ rec {
       };
       "nexus" = rec {
         crateName = "nexus";
-        version = "0.15.0";
+        version = "0.17.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/nexus";
-          rev = "aaf194984f5132a55a599288bc042687cd6b708d";
-          sha256 = "0zdjs9s3ffymc5x2la7fqmm21p7q4sgzhvrz4fkrwzsx25ixhvh5";
+          rev = "7708f8fd1e6dbea514946018f1b471e186bc4ab0";
+          sha256 = "1kg8hzyd5bx3bjn9b358gms75hifp9i0i9m0wpi7sgqjjllwgx4b";
         };
         dependencies = [
           {
@@ -894,7 +968,7 @@ rec {
         buildDependencies = [
           {
             name = "ethos-zero";
-            packageId = "ethos-zero";
+            packageId = "ethos-zero 41.0.0";
           }
         ];
         devDependencies = [
@@ -1285,14 +1359,14 @@ rec {
       };
       "signal" = rec {
         crateName = "signal";
-        version = "13.0.0";
+        version = "16.0.0";
         edition = "2024";
         links = "signal";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/signal";
-          rev = "5864ab82392be20e01708a01c92c2e3638c49461";
-          sha256 = "0l62da43mmlclav0r9kwhbiy3kxxz1qx2hy3wn88v409s6381h8g";
+          rev = "f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f";
+          sha256 = "14jj1y86y06ckm37z23xry3982mzqldxsrfvx9i1757n3fivm5j6";
         };
         dependencies = [
           {
@@ -1319,12 +1393,6 @@ rec {
           {
             name = "thiserror";
             packageId = "thiserror";
-          }
-        ];
-        buildDependencies = [
-          {
-            name = "ethos-zero";
-            packageId = "ethos-zero";
           }
         ];
         features = {
@@ -1356,7 +1424,7 @@ rec {
       };
       "signal-listener" = rec {
         crateName = "signal-listener";
-        version = "1.0.2";
+        version = "1.0.6";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_listener";
@@ -1386,7 +1454,7 @@ rec {
         buildDependencies = [
           {
             name = "ethos-zero";
-            packageId = "ethos-zero";
+            packageId = "ethos-zero 41.0.1";
           }
         ];
         features = {

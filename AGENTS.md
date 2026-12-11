@@ -1,5 +1,8 @@
-## Protos estate status
+# signal-listener
 
-Stack: correct-new destination
-Status: active component contract, current checkout legacy-wired
-This checkout is not proof of correct-new adoption.
+This repository holds the ordinary contract of Listener: `ethos/ordinary.ethos`,
+`src/generated.rs` generated from it, and `src/lib.rs`. It holds no runtime;
+Listener's runtime and tests are in the listener and listener-tests repositories.
+`build.rs` proves during every Cargo and Nix build that the committed projection
+is exactly Ethos Zero 41.0.1's output and that generation reports no omitted
+import.
