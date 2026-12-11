@@ -1,5 +1,16 @@
 # Upgrades
 
+## 1.0.6 — on listener-library 0.4.1
+
+On listener-library 0.4.1 (885c77c). 1.0.4 and 1.0.5 were built on
+listener-library 0.4.0, in which `Delivery.Copied` had become a payload arm, so
+`Options` was not the same on the wire as in 1.0.3, contrary to what 1.0.4
+said. 0.4.1 makes it a unit arm again, and with it this contract's wire forms
+are those of 1.0.3. No type of this crate changes.
+
+To upgrade: repin the crate together with listener-library 0.4.1; do not use
+1.0.4 or 1.0.5.
+
 ## 1.0.5 — the docs corrected after audit
 
 From ListenerAstra's audit of 1.0.3 (sgav). The README names the endpoints: a

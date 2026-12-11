@@ -1,6 +1,6 @@
 [package]
 name = "signal-listener"
-version = "1.0.5"
+version = "1.0.6"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -15,7 +15,7 @@ datom = ["dep:datom-codec", "listener-library/datom", "signal/datom"]
 [dependencies]
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
 datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "740e59ca7f30ab6faa675537d896fb9a38f46d1c", optional = true }
-listener-library = { git = "https://github.com/LiGoldragon/listener-library", rev = "25e2d2b13bc8b54f889cbfe0191915e5c5ce22bb", default-features = false }
+listener-library = { git = "https://github.com/LiGoldragon/listener-library", rev = "885c77c0f1407d89ae59b5aeae7b9c48c84badcb", default-features = false }
 signal = { git = "https://github.com/LiGoldragon/signal", rev = "5864ab82392be20e01708a01c92c2e3638c49461", default-features = false }
 [build-dependencies]
 ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "e6081fccf52a60b8facd8f66b79f733f5e093689" }
