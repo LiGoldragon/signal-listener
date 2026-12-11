@@ -1,5 +1,18 @@
 # Upgrades
 
+## 1.0.5 — the docs corrected after audit
+
+From ListenerAstra's audit of 1.0.3 (sgav). The README names the endpoints: a
+client writes its datom to the translator's public socket, and the translator
+carries it to the Nexus's socket in a `public_call` frame. It says what a
+recall does: it delivers the text again by the job's delivery, so it can paste
+or change the clipboard, and `Recall` takes the newest job that has a text. It
+says that Listener's Nexus builds its `Answer` itself rather than through the
+generated `Answering` and `Answerable`, and that `Answer` has neither the Datom
+nor the rkyv derives. The types are unchanged.
+
+To upgrade: repin the crate. Nothing else changes for a user or an operator.
+
 ## 1.0.4 — on listener-library 0.4.0; no type changes
 
 On listener-library 0.4.0 (25e2d2b), so that Listener 1.3.0 builds one
