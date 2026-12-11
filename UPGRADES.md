@@ -1,5 +1,14 @@
 # Upgrades
 
+## 1.0.4 — on listener-library 0.4.0; no type changes
+
+On listener-library 0.4.0 (25e2d2b), so that Listener 1.3.0 builds one
+listener-library. None of the types this contract imports changed (`JobId`,
+`Text`, `Options`, `JobState`, `Past`, `UnknownBackend`), so its wire forms are
+those of 1.0.3.
+
+To upgrade: repin the crate together with listener-library 0.4.0.
+
 ## 1.0.3 — the docs describe the current contract
 
 The README and ARCHITECTURE (and AGENTS and skills) were rewritten to the

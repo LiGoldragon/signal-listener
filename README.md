@@ -2,7 +2,7 @@
 
 The Signal of the Listener Nexus's ordinary socket: the nine inputs a client sends to toggle, cancel, recall, retranscribe, list and watch recordings, and the output that answers each.
 
-Every type is generated from `ethos/ordinary.ethos` by Ethos Zero 36.0.0 into `src/generated.rs`; `build.rs` regenerates it at build and fails when the committed file differs. `ETHOS` is the authored source. The values the contract carries (`JobId`, `Text`, `Options`, `JobState`, `Past`, `UnknownBackend`) are imported from `listener-library` 0.3.0; the crate declares four types of its own: `JobChange`, `Toggling`, `NoSuchJob` and `NoAudio`. It holds no I/O and no behaviour: the Nexus implements it, and `meta-signal-listener` is the contract of the meta socket.
+Every type is generated from `ethos/ordinary.ethos` by Ethos Zero 36.0.0 into `src/generated.rs`; `build.rs` regenerates it at build and fails when the committed file differs. `ETHOS` is the authored source. The values the contract carries (`JobId`, `Text`, `Options`, `JobState`, `Past`, `UnknownBackend`) are imported from `listener-library` 0.4.0; the crate declares four types of its own: `JobChange`, `Toggling`, `NoSuchJob` and `NoAudio`. It holds no I/O and no behaviour: the Nexus implements it, and `meta-signal-listener` is the contract of the meta socket.
 
 ## Inputs
 
