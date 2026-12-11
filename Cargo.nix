@@ -1356,7 +1356,7 @@ rec {
       };
       "signal-listener" = rec {
         crateName = "signal-listener";
-        version = "1.0.2";
+        version = "1.0.3";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_listener";

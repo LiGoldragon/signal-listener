@@ -1,69 +1,20 @@
-# signal-listener - architecture
+# Architecture
 
-`signal-listener` is the ordinary peer-callable wire contract for Listener, the
-speech-to-text component family.
-
-## Role
-
-The contract carries the working capture/transcription surface:
+signal-listener is the ordinary contract of Listener: the Input a client sends to the Nexus's ordinary socket and the Output that answers it. A client writes an Input as a datom; the translator reads it within its text limits and carries it, with its caller, to the Nexus, which answers it. `listener-wire`, in the listener repository, wraps this crate's `Input` and `Output` in its `public_call` envelope, which carries the `Caller`, and holds the contract digest the two sides greet with. Configuration travels the other contract, `meta-signal-listener`.
 
 ```text
-ListenerOperation                 ListenerReply
-Start(StartCapture)               Started(CaptureStarted) | MaintenanceLeaseActive(epoch)
-Stop(StopCapture)                 CompletionRequested(CaptureCompletionRequested)
-Cancel(CancelCapture)             CancellationRequested(CaptureCancellationRequested)
-Toggle(ToggleCapture)             Started(CaptureStarted) | CompletionRequested(CaptureCompletionRequested)
-Status(StatusRequest)             StatusReported(recording/finalizing/transcribing/delivered/error)
-AcquireMaintenance({})            MaintenanceLeaseGranted(epoch), held by this connection
-ReleaseMaintenance({})            MaintenanceLeaseReleased | MaintenanceLeaseNotHeld
-                                   CaptureAlreadyActive(active session)
-                                   NoActiveCapture
-                                   CaptureSessionMismatch(active, requested)
-                                   RequestUnimplemented(reason)
+client -> translator -> Nexus     (Input, carried with its caller)
+client <- translator <- Nexus     (Output)
 ```
 
-`Start` begins a daemon-owned capture session using the configured default input.
-`Stop` promptly acknowledges its single accepted completion request, then the daemon
-finalizes, transcribes, and delivers asynchronously exactly once. `Cancel` closes
-that session while retaining the durable artifact and without requesting
-transcription or delivery. `Toggle` starts an idle slot or requests graceful
-completion; it never lowers to discard. `Status` reports the current lifecycle
-phase without transcript text. The first output target is `SystemClipboard`.
+## What the crate holds
 
-`AcquireMaintenance` is a connection-bound, FIFO maintenance lease request. The
-daemon waits event-driven for idle, gates new starts when the request is queue
-front, then grants the epoch-scoped lease to that same live connection.
-`ReleaseMaintenance` releases it explicitly; connection EOF and daemon restart
-release or invalidate it automatically. No updater command travels in this
-contract.
+- `ethos/ordinary.ethos`, the contract: its imports, its nine inputs, its outputs and its own four types.
+- `src/generated.rs`, generated from it by Ethos Zero and committed. `build.rs` generates again at build and fails when the committed file differs.
+- `src/lib.rs`, which re-exports the generated file and holds the constant `ETHOS`.
 
-## Owned
+The crate holds no I/O, no socket, no state and no behaviour. The generated `Answering` and `Answerable` give the Nexus the shape of its answers; the Nexus, the translator and the clients live in listener. The shared values (`JobId`, `Text`, `Options`, `JobState`, `Past`, `UnknownBackend`) live in `listener-library`.
 
-- The ordinary Listener operation and reply vocabulary.
-- The shared `ListenerDaemonConfiguration` record consumed by Listener startup
-  and the meta contract.
-- The generated `Frame` type over `signal-frame`.
-- Round-trip witnesses for request/reply frames and NOTA projection.
+## Versioning
 
-## Not Owned
-
-- Audio capture, PipeWire/WirePlumber/pipewire-pulse integration, BlueZ
-  behavior, durable write implementation, transcription execution, and clipboard
-  mutation live in `listener`.
-- Owner-only configuration and policy traffic lives in `meta-signal-listener`.
-- Schema generation machinery lives in `schema-rust`.
-
-## Code Map
-
-- `schema/lib.schema` is the authored contract vocabulary.
-- `build.rs` runs the standard `schema-rust` contract driver.
-- `src/schema/lib.rs` is the generated checked-in artifact.
-- `src/lib.rs` re-exports generated nouns and adds small accessors.
-- `tests/round_trip.rs` proves frame and NOTA round trips.
-
-## Invariants
-
-- This crate is wire-only: no daemon runtime, no actors, no storage, no Tokio.
-- Runtime state names stay out of the public contract unless the caller must act
-  on them.
-- Default builds are binary-first; NOTA projection is behind `nota-text`.
+A change of a type, an input or an output is a new version of the crate, written in UPGRADES.md. The Nexus, the translator and the clients are deployed together, each on the version of this crate that Listener pins.
