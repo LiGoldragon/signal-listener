@@ -1,6 +1,6 @@
 # Architecture
 
-signal-listener is the ordinary contract of Listener: the Input a client sends and the Output that answers it. A client writes an Input as a datom to the translator's public socket, `listener-translator.sock`; the translator reads it within its text limits and carries it, with its caller, to the Nexus's ordinary socket, `listener.sock`, which answers it. `listener-wire`, in the listener repository, wraps this crate's `Input` and `Output` in its `public_call` envelope, which carries the `Caller`, and holds the contract digest the two sides greet with. Configuration travels the other contract, `meta-signal-listener`.
+signal-listener is the ordinary contract of Listener: the Input a client sends and the Output that answers it. A client writes an Input as a datom to the translator's public socket, `listener-translator.sock`; the translator reads it within its text limits and carries it, with its caller, to the Nexus's ordinary socket, `listener.sock`, which answers it. The translator socket takes the inner `Input`; the Nexus socket takes the framed `listener-wire` `public_call`. `listener-wire`, in the listener repository, wraps this crate's `Input` and `Output` in that envelope, which carries the `Caller`, and holds the contract digest the two sides greet with. Configuration travels the other contract, `meta-signal-listener`.
 
 ```text
 client -> translator -> Nexus     (Input, carried with its caller)
@@ -10,10 +10,10 @@ client <- translator <- Nexus     (Output)
 ## What the crate holds
 
 - `ethos/ordinary.ethos`, the contract: its imports, its nine inputs, its outputs and its own four types.
-- `src/generated.rs`, generated from it by Ethos Zero and committed. `build.rs` generates again at build and fails when the committed file differs.
+- `src/generated.rs`, generated from it by Ethos Zero and committed. `build.rs` regenerates it with the pinned compiler during Cargo and Nix builds, compares the bytes and refuses any typed import omission.
 - `src/lib.rs`, which re-exports the generated file and holds the constant `ETHOS`.
 
-The crate holds no I/O, no socket, no state and no behaviour. It generates the traits `Answering` and `Answerable` too, which Listener's Nexus does not use: its owner builds each `Answer` itself. The Nexus, the translator and the clients live in listener. The shared values (`JobId`, `Text`, `Options`, `JobState`, `Past`, `UnknownBackend`) live in `listener-library`.
+The crate holds no I/O, no socket, no state and no behaviour. It generates the traits `Answering` and `Answerable` too, which Listener's Nexus does not use: its owner builds each `Answer` itself. The Nexus, the translator and the clients live in listener. The shared values (`JobId`, `Text`, `Options`, `JobState`, `Past`, `UnknownBackend`) live in `listener-library`. Its generated `DIGEST` composes that library's `DIGEST`, and `Input` implements `signal::Contracted`. Listener's public socket greets with the outer `listener-wire` envelope, not this nested contract by itself.
 
 ## Versioning
 
