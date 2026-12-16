@@ -593,9 +593,9 @@ rec {
       };
       "indexmap" = rec {
         crateName = "indexmap";
-        version = "2.14.2";
+        version = "2.15.0";
         edition = "2024";
-        sha256 = "0mf86hbjkkcd82cpq683bblbs0zwa8ndla96ci8p1ji6bl7ijknc";
+        sha256 = "0y2bl7pvzwl5wqr79py3l3w7rmj2lsdy8x8sr4h2pcxdqprxkxvr";
         dependencies = [
           {
             name = "equivalent";
@@ -667,13 +667,13 @@ rec {
       };
       "listener-library" = rec {
         crateName = "listener-library";
-        version = "0.4.2";
+        version = "0.5.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/listener-library";
-          rev = "6abf8357a56c28ad209770532cd266ba61d8d4a4";
-          sha256 = "0xjgh0iqwq3bmgvd8bf2b5anpqzp9000hkjm1nla9pvla6wswabk";
+          rev = "4d3697fa7e74e9df7a9df98a78ed27c95cec6ba9";
+          sha256 = "15ar6yk7mx853wjgb3nq9jqplsfy2splp9k1q4dwl7d2dyvpd6gy";
         };
         libName = "listener_library";
         dependencies = [
@@ -778,9 +778,9 @@ rec {
       };
       "mio" = rec {
         crateName = "mio";
-        version = "1.2.5";
+        version = "1.2.6";
         edition = "2021";
-        sha256 = "0jlwrib8a3yp5h4j9s8z6qyh9k50lp8fjh38rmrsbc027y81lli0";
+        sha256 = "02ywxgxcxzyr1y8xh5j9xygsz77hrgij8bb7q2s1cs2700p2ip1c";
         authors = [
           "Carl Lerche <me@carllerche.com>"
           "Thomas de Zeeuw <thomasdezeeuw@gmail.com>"
@@ -1368,7 +1368,7 @@ rec {
       };
       "signal-listener" = rec {
         crateName = "signal-listener";
-        version = "1.0.8";
+        version = "1.1.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_listener";
@@ -1434,9 +1434,9 @@ rec {
       };
       "socket2" = rec {
         crateName = "socket2";
-        version = "0.6.5";
+        version = "0.6.7";
         edition = "2021";
-        sha256 = "1m7diygswpvlpvrxd6ap169nxgax014jr8220nqlr3bzyb3y5lf3";
+        sha256 = "0yzi6daanzgjs1z9gdjzq0qp01v1x553323qbywxq3zcsfvfr0kc";
         authors = [
           "Alex Crichton <alex@alexcrichton.com>"
           "Thomas de Zeeuw <thomasdezeeuw@gmail.com>"
@@ -1594,9 +1594,9 @@ rec {
       };
       "tokio" = rec {
         crateName = "tokio";
-        version = "1.54.1";
+        version = "1.54.2";
         edition = "2021";
-        sha256 = "18wn0c3yvy6ld8yis0fw6rqkc4rwnmv5mav4fan6zljqa8jx6bxm";
+        sha256 = "04kksrh2zimyd0177vb379h8v26aqd35y5jiv62mvhl69qyjsw7p";
         authors = [
           "Tokio Contributors <team@tokio.rs>"
         ];

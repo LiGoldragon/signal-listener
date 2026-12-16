@@ -1,11 +1,13 @@
 Signal
 [ :listener_library:JobId :listener_library:Text :listener_library:Options
-  :listener_library:JobState :listener_library:Past :listener_library:UnknownBackend ]
-[ Toggle ToggleCustom.Options Cancel Recall RecallJob.JobId Retranscribe.JobId
-  Jobs History Subscribe ]
-[ Toggled.Toggling CustomToggled.Toggling Cancelled.JobId Recalled.Text
+  :listener_library:JobState :listener_library:Past :listener_library:UnknownBackend
+  :listener_library:Level ]
+[ Begin BeginCustom.Options End Cancel Recall RecallJob.JobId Retranscribe.JobId
+  Jobs History Subscribe Levels ]
+[ Begun.Beginning CustomBegun.Beginning Ended.Ending Cancelled.JobId Recalled.Text
   JobRecalled.Text Retranscribing.JobId JobsListed.⟦JobState⟧
-  HistoryListed.⟦Past⟧ Subscribed.Stream<⟦JobState⟧ JobChange>
+  HistoryListed.⟦Past⟧ Subscribed.Stream<⟦JobState⟧ JobChange> Level.Stream<Level Level>
   Refused.[ NothingRecording NothingKept NoBackend UnknownBackend NoSuchJob NoAudio InProgress.JobState NoMicrophone Unwritable ] ]
 [ JobChange.[ JobState Forgotten.JobId ]
-  Toggling.[ Began.JobId Ended.JobId ] NoSuchJob.JobId NoAudio.JobId ]
+  Beginning.[ Began.JobId Unchanged ] Ending.[ Ended.JobId Unchanged ]
+  NoSuchJob.JobId NoAudio.JobId ]

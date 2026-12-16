@@ -1,5 +1,37 @@
 # Upgrades
 
+## 1.1.0 — Begin, End and Levels replace Toggle
+
+The ordinary contract of the Listener proposal 2.2.0, on listener-library 0.5.0
+(`<rev>`). `ethos/ordinary.ethos` and `src/generated.rs` change.
+
+- `Begin`, `BeginCustom.Options` and `End` replace `Toggle` and
+  `ToggleCustom`; `Levels` is new. There are eleven inputs, where there were
+  nine.
+- The outputs are positional: `Begun.Beginning`, `CustomBegun.Beginning`,
+  `Ended.Ending`, ..., `Level.Stream<Level Level>`, with
+  `Beginning.[ Began.JobId Unchanged ]` and
+  `Ending.[ Ended.JobId Unchanged ]`. `Toggled`, `CustomToggled` and
+  `Toggling` are gone; `Beginning` and `Ending` are declared here, so the
+  crate declares five types of its own.
+- `Begin` begins a job when none is recording, else answers `Begun.Unchanged`
+  and changes nothing. `End` ends the recording job (`Ended.Ended.<job>`, the
+  job heard as before) or answers `Ended.Unchanged`.
+- `Levels` answers `Level.Opened.<n>`, the newest level (0 before any
+  recording), then `Level.Changed.<n>` every level interval while a capture
+  runs, and `Level.Lagged.<n>` after a reader fell behind. A `Level`, imported
+  from listener-library, is the loudest sample of one interval in thousandths
+  of full scale, 0 to 1000, linear.
+
+The declaration's own digest changes from `-515977483640725193` to
+`-7658928631102603115`, and the exported `DIGEST`, which composes
+`listener_library::DIGEST`, changes with it and with the library. The outer
+Listener greeting digests change: move the Nexus, translator, CLIs and outside
+clients together.
+
+To upgrade: repin this crate together with listener-library 0.5.0; a client
+that sent `Toggle` or `ToggleCustom` sends `Begin`, `BeginCustom` or `End`.
+
 ## 1.0.8 — the j820 and m83j lines meet
 
 Merges 1.0.6 on listener-library 0.4.1 (j820: the documentation corrected after

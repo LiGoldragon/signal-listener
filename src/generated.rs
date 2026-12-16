@@ -23,9 +23,19 @@ pub enum JobChange {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub enum Toggling {
+pub enum Beginning {
     Began(listener_library::JobId),
+    Unchanged,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum Ending {
     Ended(listener_library::JobId),
+    Unchanged,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -48,8 +58,9 @@ pub struct NoAudio(pub listener_library::JobId);
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Input {
-    Toggle,
-    ToggleCustom(listener_library::Options),
+    Begin,
+    BeginCustom(listener_library::Options),
+    End,
     Cancel,
     Recall,
     RecallJob(listener_library::JobId),
@@ -57,6 +68,7 @@ pub enum Input {
     Jobs,
     History,
     Subscribe,
+    Levels,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -82,8 +94,9 @@ pub enum Refused_Data {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Output {
-    Toggled(Toggling),
-    CustomToggled(Toggling),
+    Begun(Beginning),
+    CustomBegun(Beginning),
+    Ended(Ending),
     Cancelled(listener_library::JobId),
     Recalled(listener_library::Text),
     JobRecalled(listener_library::Text),
@@ -91,6 +104,7 @@ pub enum Output {
     JobsListed(alloc::vec::Vec<listener_library::JobState>),
     HistoryListed(alloc::vec::Vec<listener_library::Past>),
     Subscribed(signal::Frame<alloc::vec::Vec<listener_library::JobState>, JobChange>),
+    Level(signal::Frame<listener_library::Level, listener_library::Level>),
     Refused(Refused_Data),
 }
 #[rustfmt::skip]
@@ -98,15 +112,17 @@ pub enum Output {
 pub enum Answer {
     Once(Output),
     Subscribed(signal::Stream<alloc::vec::Vec<listener_library::JobState>, JobChange>),
+    Level(signal::Stream<listener_library::Level, listener_library::Level>),
 }
 #[rustfmt::skip]
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
 pub trait Answering {
-    fn toggle(&self) -> core::result::Result<Toggling, Output>;
-    fn toggle_custom(
+    fn begin(&self) -> core::result::Result<Beginning, Output>;
+    fn begin_custom(
         &self,
         options: &listener_library::Options,
-    ) -> core::result::Result<Toggling, Output>;
+    ) -> core::result::Result<Beginning, Output>;
+    fn end(&self) -> core::result::Result<Ending, Output>;
     fn cancel(&self) -> core::result::Result<listener_library::JobId, Output>;
     fn recall(&self) -> core::result::Result<listener_library::Text, Output>;
     fn recall_job(
@@ -129,6 +145,12 @@ pub trait Answering {
         signal::Stream<alloc::vec::Vec<listener_library::JobState>, JobChange>,
         Output,
     >;
+    fn levels(
+        &self,
+    ) -> core::result::Result<
+        signal::Stream<listener_library::Level, listener_library::Level>,
+        Output,
+    >;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -140,17 +162,18 @@ impl Answerable for Input {
     type Answer = Answer;
     fn answer<Nexus: Answering>(&self, nexus: &Nexus) -> Answer {
         match self {
-            Input::Toggle => {
-                Answer::Once(
-                    nexus.toggle().map_or_else(|refusal| refusal, Output::Toggled),
-                )
+            Input::Begin => {
+                Answer::Once(nexus.begin().map_or_else(|refusal| refusal, Output::Begun))
             }
-            Input::ToggleCustom(carried) => {
+            Input::BeginCustom(carried) => {
                 Answer::Once(
                     nexus
-                        .toggle_custom(carried)
-                        .map_or_else(|refusal| refusal, Output::CustomToggled),
+                        .begin_custom(carried)
+                        .map_or_else(|refusal| refusal, Output::CustomBegun),
                 )
+            }
+            Input::End => {
+                Answer::Once(nexus.end().map_or_else(|refusal| refusal, Output::Ended))
             }
             Input::Cancel => {
                 Answer::Once(
@@ -189,12 +212,13 @@ impl Answerable for Input {
             Input::Subscribe => {
                 nexus.subscribe().map_or_else(Answer::Once, Answer::Subscribed)
             }
+            Input::Levels => nexus.levels().map_or_else(Answer::Once, Answer::Level),
         }
     }
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-515977483640725193i64),
+    ::signal::ContractDigest(-7658928631102603115i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
