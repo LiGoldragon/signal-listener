@@ -57,6 +57,26 @@ pub struct NoAudio(pub listener_library::JobId);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct Transcribed_Data {
+    pub text: listener_library::Text,
+    pub handing: listener_library::Handing,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum Retranscription {
+    Transcribed(Transcribed_Data),
+    Untranscribed(alloc::vec::Vec<listener_library::Try>),
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Input {
     Begin,
     BeginCustom(listener_library::Options),
@@ -100,7 +120,7 @@ pub enum Output {
     Cancelled(listener_library::JobId),
     Recalled(listener_library::Text),
     JobRecalled(listener_library::Text),
-    Retranscribing(listener_library::JobId),
+    Retranscribed(Retranscription),
     JobsListed(alloc::vec::Vec<listener_library::JobState>),
     HistoryListed(alloc::vec::Vec<listener_library::Past>),
     Subscribed(signal::Frame<alloc::vec::Vec<listener_library::JobState>, JobChange>),
@@ -132,7 +152,7 @@ pub trait Answering {
     fn retranscribe(
         &self,
         job_id: &listener_library::JobId,
-    ) -> core::result::Result<listener_library::JobId, Output>;
+    ) -> core::result::Result<Retranscription, Output>;
     fn jobs(
         &self,
     ) -> core::result::Result<alloc::vec::Vec<listener_library::JobState>, Output>;
@@ -196,7 +216,7 @@ impl Answerable for Input {
                 Answer::Once(
                     nexus
                         .retranscribe(carried)
-                        .map_or_else(|refusal| refusal, Output::Retranscribing),
+                        .map_or_else(|refusal| refusal, Output::Retranscribed),
                 )
             }
             Input::Jobs => {
@@ -218,7 +238,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-7658928631102603115i64),
+    ::signal::ContractDigest(625556714035674953i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

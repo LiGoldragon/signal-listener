@@ -197,8 +197,8 @@ checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
 
 [[package]]
 name = "listener-library"
-version = "0.5.0"
-source = "git+https://github.com/LiGoldragon/listener-library?rev=4d3697fa7e74e9df7a9df98a78ed27c95cec6ba9#4d3697fa7e74e9df7a9df98a78ed27c95cec6ba9"
+version = "0.6.0"
+source = "git+https://github.com/LiGoldragon/listener-library?rev=f9e0d521ebfce4871964a5db0e9d585b41a3909a#f9e0d521ebfce4871964a5db0e9d585b41a3909a"
 dependencies = [
  "datom-codec",
  "ethos-zero",
@@ -416,7 +416,7 @@ dependencies = [
 
 [[package]]
 name = "signal-listener"
-version = "1.1.0"
+version = "1.2.0"
 dependencies = [
  "datom-codec",
  "ethos-zero",

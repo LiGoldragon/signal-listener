@@ -1,13 +1,14 @@
 Signal
 [ :listener_library:JobId :listener_library:Text :listener_library:Options
   :listener_library:JobState :listener_library:Past :listener_library:UnknownBackend
-  :listener_library:Level ]
+  :listener_library:Level :listener_library:Handing :listener_library:Try ]
 [ Begin BeginCustom.Options End Cancel Recall RecallJob.JobId Retranscribe.JobId
   Jobs History Subscribe Levels ]
 [ Begun.Beginning CustomBegun.Beginning Ended.Ending Cancelled.JobId Recalled.Text
-  JobRecalled.Text Retranscribing.JobId JobsListed.⟦JobState⟧
+  JobRecalled.Text Retranscribed.Retranscription JobsListed.⟦JobState⟧
   HistoryListed.⟦Past⟧ Subscribed.Stream<⟦JobState⟧ JobChange> Level.Stream<Level Level>
   Refused.[ NothingRecording NothingKept NoBackend UnknownBackend NoSuchJob NoAudio InProgress.JobState NoMicrophone Unwritable ] ]
 [ JobChange.[ JobState Forgotten.JobId ]
   Beginning.[ Began.JobId Unchanged ] Ending.[ Ended.JobId Unchanged ]
-  NoSuchJob.JobId NoAudio.JobId ]
+  NoSuchJob.JobId NoAudio.JobId
+  Retranscription.[ Transcribed.{ Text Handing } Untranscribed.⟦Try⟧ ] ]

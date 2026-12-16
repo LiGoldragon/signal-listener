@@ -667,13 +667,13 @@ rec {
       };
       "listener-library" = rec {
         crateName = "listener-library";
-        version = "0.5.0";
+        version = "0.6.0";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/listener-library";
-          rev = "4d3697fa7e74e9df7a9df98a78ed27c95cec6ba9";
-          sha256 = "15ar6yk7mx853wjgb3nq9jqplsfy2splp9k1q4dwl7d2dyvpd6gy";
+          rev = "f9e0d521ebfce4871964a5db0e9d585b41a3909a";
+          sha256 = "16ns7bfxlavkw1mxlhck6bf2y6250m3i682jc8hmj9gj57nn52fm";
         };
         libName = "listener_library";
         dependencies = [
@@ -1368,7 +1368,7 @@ rec {
       };
       "signal-listener" = rec {
         crateName = "signal-listener";
-        version = "1.1.0";
+        version = "1.2.0";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_listener";

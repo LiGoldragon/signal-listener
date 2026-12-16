@@ -1,5 +1,29 @@
 # Upgrades
 
+## 1.2.0 — Retranscribe answers when the job has settled
+
+The ordinary contract of Listener 1.5.0, on listener-library 0.6.0
+(`f9e0d521`). `ethos/ordinary.ethos` and `src/generated.rs` change.
+
+- `Retranscribe` now answers when the job has settled, with
+  `Retranscribed.Retranscription`, where it answered `Retranscribing.JobId` at
+  once. `Retranscribing` is gone.
+- `Retranscription.[ Transcribed.{ Text Handing } Untranscribed.⟦Try⟧ ]` is
+  declared here: `Transcribed` carries the transcript and how it was handed
+  (`Copied`, `Pasted` or `Kept`); `Untranscribed` carries each backend's
+  failure.
+- The crate imports `Handing` and `Try` from listener-library.
+
+The declaration's own digest changes from -7658928631102603115 to
+625556714035674953, and the exported `DIGEST`, composed with
+`listener_library::DIGEST`, changes with the library. The outer Listener
+greeting digests change with it: move the Nexus, translator, CLIs and outside
+clients together.
+
+To upgrade: repin this crate together with listener-library 0.6.0 and
+regenerate; a client reads `Retranscribed.Transcribed.{ Text Handing }` or
+`Retranscribed.Untranscribed.⟦Try⟧` where it read `Retranscribing.JobId`.
+
 ## 1.1.0 — Begin, End and Levels replace Toggle
 
 The ordinary contract of the Listener proposal 2.2.0, on listener-library 0.5.0
