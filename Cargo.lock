@@ -416,7 +416,7 @@ dependencies = [
 
 [[package]]
 name = "signal-listener"
-version = "1.3.0"
+version = "1.3.1"
 dependencies = [
  "datom-codec",
  "ethos-zero",

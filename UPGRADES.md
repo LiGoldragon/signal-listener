@@ -1,5 +1,13 @@
 # Upgrades
 
+## 1.3.1 — wording only
+
+The messages of `build.rs` and the documentation say what the code does: the
+build refuses any hand-written name in the generated contract (the assert
+message no longer says "unresolved digest imports"). Nothing breaks: the
+contract, `src/generated.rs`, the types and the greeting (-1569205468408666484)
+are unchanged.
+
 ## 1.3.0 — Ethos Zero 52.0.1, signal 18.0.0, listener-library 0.7.0: the DIGEST is gone
 
 The ordinary contract repinned: ethos-zero 52.0.1 (`ffd49c26`, branch
@@ -20,8 +28,7 @@ The ordinary contract repinned: ethos-zero 52.0.1 (`ffd49c26`, branch
   clients together.
 
 To upgrade: repin this crate together with signal 18.0.0 and listener-library
-0.7.0; replace each read of `signal_listener::DIGEST` (or
-`meta_signal_listener::DIGEST`) with `<Input as ::signal::Greeting>::GREETING`,
+0.7.0; replace each read of `signal_listener::DIGEST` with `<Input as ::signal::Greeting>::GREETING`,
 and call `greeting()` and `receipt(..)` through `::signal::Greeting`, not
 `::signal::Contracted`.
 
