@@ -1,5 +1,30 @@
 # Upgrades
 
+## 1.3.0 — Ethos Zero 52.0.1, signal 18.0.0, listener-library 0.7.0: the DIGEST is gone
+
+The ordinary contract repinned: ethos-zero 52.0.1 (`ffd49c26`, branch
+`notion-emission-digest`), signal 18.0.0 (`1ba7c856`), listener-library 0.7.0
+(`f5479790`, which pins nexus 0.18.0 `b066d9d2`). `datom-codec` stays at
+`f95dddee`. `ethos/ordinary.ethos` is unchanged; `src/generated.rs` is regenerated.
+
+- **Breaking, in Rust:** the crate's `DIGEST` is removed, and with it
+  `listener_library::DIGEST` that it composed.
+- New: every generated type bears `::signal::Contracted` with its own
+  `CONTRACT_DIGEST`, composed with the digests of the types it names.
+  `Input` bears `::signal::Greeting`, `GREETING` being `Input`'s digest
+  composed with `Output`'s. The greeting is no longer `Input`'s
+  `CONTRACT_DIGEST`: `Input::CONTRACT_DIGEST` is now the type's own digest.
+- `build.rs` reads `generated.handwritten` where it read `generated.omitted`.
+- The greeting changes from **-8043733157025412056** to **-1569205468408666484**. The outer Listener
+  greeting digests change with it: move the Nexus, translator, CLIs and outside
+  clients together.
+
+To upgrade: repin this crate together with signal 18.0.0 and listener-library
+0.7.0; replace each read of `signal_listener::DIGEST` (or
+`meta_signal_listener::DIGEST`) with `<Input as ::signal::Greeting>::GREETING`,
+and call `greeting()` and `receipt(..)` through `::signal::Greeting`, not
+`::signal::Contracted`.
+
 ## 1.2.0 — Retranscribe answers when the job has settled
 
 The ordinary contract of Listener 1.5.0, on listener-library 0.6.0

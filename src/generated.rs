@@ -237,11 +237,94 @@ impl Answerable for Input {
     }
 }
 #[rustfmt::skip]
-pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(625556714035674953i64),
-    &[::listener_library::DIGEST],
-);
+impl ::signal::Contracted for JobChange {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(1724040040493391545i64),
+        &[
+            <::listener_library::JobState as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Beginning {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(1183671417124681953i64),
+        &[<::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Ending {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-7522556266326549820i64),
+        &[<::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for NoSuchJob {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(3602305640940565113i64),
+        &[<::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for NoAudio {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(4604321313282899893i64),
+        &[<::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Retranscription {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3444157474084122778i64),
+        &[
+            <::listener_library::Text as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Handing as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Try as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {
-    const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(5701952380387606380i64),
+        &[
+            <::listener_library::Options as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = ::signal::Handshake::composed(
+        <Input as ::signal::Contracted>::CONTRACT_DIGEST,
+        &[<Output as ::signal::Contracted>::CONTRACT_DIGEST],
+    );
+}
+#[rustfmt::skip]
+impl ::signal::Contracted for Output {
+    const CONTRACT_DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
+        ::signal::ContractDigest(-3934471156748446628i64),
+        &[
+            <Beginning as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Beginning as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Ending as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobId as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Text as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Text as ::signal::Contracted>::CONTRACT_DIGEST,
+            <Retranscription as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobState as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Past as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobState as ::signal::Contracted>::CONTRACT_DIGEST,
+            <JobChange as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Level as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::Level as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::UnknownBackend as ::signal::Contracted>::CONTRACT_DIGEST,
+            <NoSuchJob as ::signal::Contracted>::CONTRACT_DIGEST,
+            <NoAudio as ::signal::Contracted>::CONTRACT_DIGEST,
+            <::listener_library::JobState as ::signal::Contracted>::CONTRACT_DIGEST,
+        ],
+    );
 }

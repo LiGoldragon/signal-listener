@@ -8,9 +8,9 @@ fn main() {
         .expect("checked Ethos");
     let generated = file.generate().expect("generated contract");
     assert!(
-        generated.omitted.is_empty(),
+        generated.handwritten.is_empty(),
         "ordinary contract has unresolved digest imports: {:?}",
-        generated.omitted
+        generated.handwritten
     );
     assert_eq!(
         generated.rust,
