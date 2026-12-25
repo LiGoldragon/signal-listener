@@ -1,5 +1,16 @@
 # Upgrades
 
+## 1.4.0 — on listener-library 0.8.0
+
+The ordinary contract of Listener 1.8.0. No source change: `ethos/ordinary.ethos`
+and what it declares stand. The crate repins listener-library 0.8.0, whose
+digest changed with the words that left it, so the exported `DIGEST` and the
+outer Listener greeting change with it: move the Nexus, translator, CLIs and
+outside clients together. 1.3 is a version of the line
+`notion-emission-digest`, which is not main.
+
+To upgrade: repin this crate together with listener-library 0.8.0.
+
 ## 1.2.0 — Retranscribe answers when the job has settled
 
 The ordinary contract of Listener 1.5.0, on listener-library 0.6.0
