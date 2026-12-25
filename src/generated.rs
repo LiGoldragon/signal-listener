@@ -24,7 +24,7 @@ pub enum JobChange {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Beginning {
-    Began(listener_library::JobId),
+    JobId(listener_library::JobId),
     Unchanged,
 }
 #[rustfmt::skip]
@@ -34,7 +34,7 @@ pub enum Beginning {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Ending {
-    Ended(listener_library::JobId),
+    JobId(listener_library::JobId),
     Unchanged,
 }
 #[rustfmt::skip]
@@ -103,7 +103,7 @@ pub enum Refused_Data {
     UnknownBackend(listener_library::UnknownBackend),
     NoSuchJob(NoSuchJob),
     NoAudio(NoAudio),
-    InProgress(listener_library::JobState),
+    JobState(listener_library::JobState),
     NoMicrophone,
     Unwritable,
 }
@@ -238,10 +238,14 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(625556714035674953i64),
+    ::signal::ContractDigest(-1661464344893010016i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
 impl ::signal::Contracted for Input {
     const CONTRACT_DIGEST: ::signal::ContractDigest = DIGEST;
+}
+#[rustfmt::skip]
+impl ::signal::Greeting for Input {
+    const GREETING: ::signal::ContractDigest = DIGEST;
 }

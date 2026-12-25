@@ -7,8 +7,8 @@ Signal
 [ Begun.Beginning CustomBegun.Beginning Ended.Ending Cancelled.JobId Recalled.Text
   JobRecalled.Text Retranscribed.Retranscription JobsListed.⟦JobState⟧
   HistoryListed.⟦Past⟧ Subscribed.Stream<⟦JobState⟧ JobChange> Level.Stream<Level Level>
-  Refused.[ NothingRecording NothingKept NoBackend UnknownBackend NoSuchJob NoAudio InProgress.JobState NoMicrophone Unwritable ] ]
+  Refused.[ NothingRecording NothingKept NoBackend UnknownBackend NoSuchJob NoAudio JobState NoMicrophone Unwritable ] ]
 [ JobChange.[ JobState Forgotten.JobId ]
-  Beginning.[ Began.JobId Unchanged ] Ending.[ Ended.JobId Unchanged ]
+  Beginning.[ JobId Unchanged ] Ending.[ JobId Unchanged ]
   NoSuchJob.JobId NoAudio.JobId
   Retranscription.[ Transcribed.{ Text Handing } Untranscribed.⟦Try⟧ ] ]

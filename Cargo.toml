@@ -1,6 +1,6 @@
 [package]
 name = "signal-listener"
-version = "1.4.0"
+version = "2.0.0"
 edition = "2024"
 rust-version = "1.89"
 license = "MIT OR Apache-2.0"
@@ -14,12 +14,12 @@ datom = ["dep:datom-codec", "listener-library/datom", "signal/datom"]
 
 [dependencies]
 rkyv = { version = "0.8", default-features = false, features = ["std", "bytecheck", "little_endian", "pointer_width_32", "unaligned"] }
-datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "f95dddeecaddf1a2ce9314e653c68862cc575e4d", optional = true }
-listener-library = { git = "https://github.com/LiGoldragon/listener-library", rev = "029082f8554f3c67996f5b69d32a952de14bbc62", default-features = false }
-signal = { git = "https://github.com/LiGoldragon/signal", rev = "f8483cd7f8ad45ccf4067768bc8999a6b3ecfa6f", default-features = false }
+datom-codec = { git = "https://github.com/LiGoldragon/datom-codec", rev = "af2c61709a13ed0d6b1b708ad7ac230918fb415b", optional = true }
+listener-library = { git = "https://github.com/LiGoldragon/listener-library", rev = "ae36cba420148ed7ae48136b377462c511544b7b", default-features = false }
+signal = { git = "https://github.com/LiGoldragon/signal", rev = "96e32521f36ea84992d21f12369a21605502f339", default-features = false }
 
 [build-dependencies]
-ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "ab7a180db70193a0e6cd0a6e4467b49aab977e74" }
+ethos-zero = { git = "https://github.com/LiGoldragon/ethos-zero", rev = "75fa8a10689914efbead641e12c85e787e719a79" }
 
 [lints.rust]
 unsafe_code = "forbid"

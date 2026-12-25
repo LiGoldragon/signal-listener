@@ -1,5 +1,16 @@
 # Upgrades
 
+## 2.0.0 — typed names with the new Ethos
+
+Write `Begun.JobId.<job>` and `Ended.JobId.<job>` in place of the old
+`Began` and `Ended` inner heads. `Refused.JobState` replaces
+`Refused.InProgress`. The positions and payloads are unchanged; the
+Datom names, Rust variants and digest change. `Ended.Unchanged` stays.
+
+Regenerate and deploy the paired Listener and clients together with
+listener-library 0.9.0, Ethos Zero 54.0.0, Datom Codec 0.43.0 and Signal
+20.0.0. The generated `Input` now implements `Greeting`.
+
 ## 1.4.0 — on listener-library 0.8.0
 
 The ordinary contract of Listener 1.8.0. No source change: `ethos/ordinary.ethos`
