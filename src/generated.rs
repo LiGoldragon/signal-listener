@@ -79,7 +79,6 @@ pub enum Retranscription {
 )]
 pub enum Input {
     Begin,
-    BeginCustom(listener_library::Options),
     End,
     Cancel,
     Recall,
@@ -116,7 +115,6 @@ pub enum Refused_Data {
 )]
 pub enum Output {
     Begun(Beginning),
-    CustomBegun(Beginning),
     Ended(Ending),
     Cancelled(listener_library::JobId),
     Recalled(Handed),
@@ -139,10 +137,6 @@ pub enum Answer {
 #[allow(clippy::result_large_err, clippy::ptr_arg, clippy::borrowed_box)]
 pub trait Answering {
     fn begin(&self) -> core::result::Result<Beginning, Output>;
-    fn begin_custom(
-        &self,
-        options: &listener_library::Options,
-    ) -> core::result::Result<Beginning, Output>;
     fn end(&self) -> core::result::Result<Ending, Output>;
     fn cancel(&self) -> core::result::Result<listener_library::JobId, Output>;
     fn recall(&self) -> core::result::Result<Handed, Output>;
@@ -185,13 +179,6 @@ impl Answerable for Input {
         match self {
             Input::Begin => {
                 Answer::Once(nexus.begin().map_or_else(|refusal| refusal, Output::Begun))
-            }
-            Input::BeginCustom(carried) => {
-                Answer::Once(
-                    nexus
-                        .begin_custom(carried)
-                        .map_or_else(|refusal| refusal, Output::CustomBegun),
-                )
             }
             Input::End => {
                 Answer::Once(nexus.end().map_or_else(|refusal| refusal, Output::Ended))
@@ -239,7 +226,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(207401350334122577i64),
+    ::signal::ContractDigest(-1690599350442123252i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

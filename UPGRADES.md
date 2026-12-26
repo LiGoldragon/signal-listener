@@ -1,5 +1,15 @@
 # Upgrades
 
+## 6.0.0 — a recording is begun in one way
+
+The ordinary contract of Listener 5.0.0, on listener-library 0.13.0.
+
+- `BeginCustom` and its answer `CustomBegun` are gone, with `Options`. A recording takes the delivery and the
+  `Order` that are set.
+- `PasteExit`, in how a text was handed, is `Delivered` or `FailedTool.{ <exit code> <standard error> }`.
+
+Deploy the Nexus, the translator and the clients together.
+
 ## 5.0.1 — the translator's mends
 
 listener-library 0.12.1, which pins the chosen translator at its mended revision. No type changes.
