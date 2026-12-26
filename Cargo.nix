@@ -667,13 +667,13 @@ rec {
       };
       "listener-library" = rec {
         crateName = "listener-library";
-        version = "0.12.0";
+        version = "0.12.1";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/listener-library";
-          rev = "4f6b3ef3f249d8499b944d722aa8e5cde8ead272";
-          sha256 = "0d2d49qrhgmplni6rj6rsyn600wj9m2lci9pdjhiwy2hb98vprq4";
+          rev = "cb0c7b0d202872edff93a019d15c3dc743933ff5";
+          sha256 = "1n5zgjp5sinp824c0ncylpa1zn7973srz79sj419nq1n4w9smfl4";
         };
         libName = "listener_library";
         dependencies = [
@@ -1373,7 +1373,7 @@ rec {
       };
       "signal-listener" = rec {
         crateName = "signal-listener";
-        version = "5.0.0";
+        version = "5.0.1";
         edition = "2024";
         src = lib.cleanSourceWith { filter = sourceFilter;  src = ./.; };
         libName = "signal_listener";
@@ -1805,13 +1805,13 @@ rec {
       };
       "translator-contract" = rec {
         crateName = "translator-contract";
-        version = "0.1.0";
+        version = "0.1.1";
         edition = "2024";
         workspace_member = null;
         src = pkgs.fetchgit {
           url = "https://github.com/LiGoldragon/translator";
-          rev = "9bfaef9aa0220d5b70388ea8e6eb90ef82b6a163";
-          sha256 = "01fl1a8dvlili7bfww6zxmyqjqdh7jpbs5b5mwxcmsafjxan581z";
+          rev = "1bfe083475c6c92c4f0f14b48609e10f3b582722";
+          sha256 = "06srk52lnjy4jvwm0b55cxdqnm5h9q2ldcs3z41dwpk19y8qizy2";
         };
         libName = "translator_contract";
         dependencies = [

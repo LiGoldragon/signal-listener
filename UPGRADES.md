@@ -1,5 +1,9 @@
 # Upgrades
 
+## 5.0.1 — the translator's mends
+
+listener-library 0.12.1, which pins the chosen translator at its mended revision. No type changes.
+
 ## 5.0.0 — said as it is
 
 The ordinary contract of Listener 4.0.0, on listener-library 0.12.0. `ethos/ordinary.ethos` stands. The Nexus reads
