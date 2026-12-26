@@ -1,10 +1,10 @@
 # signal-listener
 
-The ordinary contract of the Listener Nexus: the eleven inputs to begin, end, cancel, recall, retranscribe, list and watch recordings and to watch the microphone's level, and the output that answers each. A client writes an input as a datom to the translator's public socket, `listener-translator.sock`. The translator carries it to the Nexus's ordinary socket, `listener.sock`, as a `listener-wire` `public_call` frame that adds the caller, and carries the answer back the same way. The translator socket takes the inner `Input`; the Nexus socket takes the framed `listener-wire` Call.
+The ordinary contract of the Listener Nexus: the eleven inputs to begin, end, cancel, recall, retranscribe, list and watch recordings and to watch the microphone's level, and the output that answers each. A client writes an input as a datom to the socket `translator` in the Listener's place; the translator says it as a signal on the socket `nexus`, and writes back each answer the Nexus gives. Another Nexus says its input on `nexus` itself.
 
 Every type is generated from `ethos/ordinary.ethos` by the pinned Ethos Zero 54.0.0 into `src/generated.rs`; `build.rs` regenerates it during every Cargo or Nix build, compares the bytes and requires an empty typed omission list. `ETHOS` is the authored source. The values the contract carries (`JobId`, `Text`, `Options`, `JobState`, `Past`, `UnknownBackend`, `Level`, `Handing`, `Try`, `StartDeadline`) are imported from `listener-library`; the crate declares seven types of its own: `JobChange`, `Beginning`, `Ending`, `NoSuchJob`, `NoAudio`, `Handed` and `Retranscription`. It holds no I/O and no behaviour: the Nexus implements it, and `meta-signal-listener` is the contract of the meta socket.
 
-`DIGEST` composes the declaration with `listener_library::DIGEST`. The generated `Input` implements `signal::Greeting` with that digest on Signal 20.0.0.
+`DIGEST` composes the declaration with `listener_library::DIGEST`. No greeting is said with it: the Nexus and the translator are of one build.
 
 ## Inputs
 

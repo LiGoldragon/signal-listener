@@ -1,5 +1,13 @@
 # Upgrades
 
+## 5.0.0 — said as it is
+
+The ordinary contract of Listener 4.0.0, on listener-library 0.12.0. `ethos/ordinary.ethos` stands. The Nexus reads
+an `Input` and says an `Output` with no greeting before it, and no envelope around it: another Nexus dials the
+socket `nexus` in the Listener's place.
+
+Deploy the Nexus and the translator together: nothing checks that they fit.
+
 ## 4.0.0 — a text that was not handed says how its program ended
 
 The ordinary contract of Listener 3.0.0, on listener-library 0.11.0. `ethos/ordinary.ethos` stands; what it
