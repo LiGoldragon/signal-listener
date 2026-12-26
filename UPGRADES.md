@@ -1,5 +1,22 @@
 # Upgrades
 
+## 3.0.0 — a recall says how the text was handed
+
+The ordinary contract of Listener 2.0.0, on listener-library 0.10.0.
+
+- `Recalled` and `JobRecalled` carry `Handed.{ Text Handing }` where they carried the text alone. `Handing` has
+  a fourth case, `Failing`: the text was not handed, and why.
+- `Retranscription.Transcribed` is `Retranscription.Handed`, the same type.
+- `Refused.StartDeadline.<seconds>`: the microphone did not begin in time. It was `NoMicrophone`.
+
+```datom
+Recalled.{ «the text» Pasted }
+Retranscribed.Handed.{ «the text» Copied }
+Refused.StartDeadline.2
+```
+
+The digest changes with the types: deploy the Nexus, the translator and the clients together.
+
 ## 2.0.0 — typed names with the new Ethos
 
 Write `Begun.JobId.<job>` and `Ended.JobId.<job>` in place of the old

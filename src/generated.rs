@@ -57,7 +57,7 @@ pub struct NoAudio(pub listener_library::JobId);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
-pub struct Transcribed_Data {
+pub struct Handed {
     pub text: listener_library::Text,
     pub handing: listener_library::Handing,
 }
@@ -68,7 +68,7 @@ pub struct Transcribed_Data {
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
 pub enum Retranscription {
-    Transcribed(Transcribed_Data),
+    Handed(Handed),
     Untranscribed(alloc::vec::Vec<listener_library::Try>),
 }
 #[rustfmt::skip]
@@ -105,6 +105,7 @@ pub enum Refused_Data {
     NoAudio(NoAudio),
     JobState(listener_library::JobState),
     NoMicrophone,
+    StartDeadline(listener_library::StartDeadline),
     Unwritable,
 }
 #[rustfmt::skip]
@@ -118,8 +119,8 @@ pub enum Output {
     CustomBegun(Beginning),
     Ended(Ending),
     Cancelled(listener_library::JobId),
-    Recalled(listener_library::Text),
-    JobRecalled(listener_library::Text),
+    Recalled(Handed),
+    JobRecalled(Handed),
     Retranscribed(Retranscription),
     JobsListed(alloc::vec::Vec<listener_library::JobState>),
     HistoryListed(alloc::vec::Vec<listener_library::Past>),
@@ -144,11 +145,11 @@ pub trait Answering {
     ) -> core::result::Result<Beginning, Output>;
     fn end(&self) -> core::result::Result<Ending, Output>;
     fn cancel(&self) -> core::result::Result<listener_library::JobId, Output>;
-    fn recall(&self) -> core::result::Result<listener_library::Text, Output>;
+    fn recall(&self) -> core::result::Result<Handed, Output>;
     fn recall_job(
         &self,
         job_id: &listener_library::JobId,
-    ) -> core::result::Result<listener_library::Text, Output>;
+    ) -> core::result::Result<Handed, Output>;
     fn retranscribe(
         &self,
         job_id: &listener_library::JobId,
@@ -238,7 +239,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-1661464344893010016i64),
+    ::signal::ContractDigest(207401350334122577i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
