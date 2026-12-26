@@ -1,5 +1,18 @@
 # Upgrades
 
+## 4.0.0 — a text that was not handed says how its program ended
+
+The ordinary contract of Listener 3.0.0, on listener-library 0.11.0. `ethos/ordinary.ethos` stands; what it
+imports changed: `Handing.Failing` is `Handing.NotPasted` or `Handing.NotCopied`, and `KeyUnsupplied` in a
+`Try` is a type.
+
+```datom
+Recalled.{ «the text» NotPasted.PasteCallEnd.PasteExit.NoFocusedWindow }
+Recalled.{ «the text» NotPasted.PasteCallEnd.Unstarted.NotFound }
+```
+
+The digest changes with the types: deploy the Nexus, the translator and the clients together.
+
 ## 3.0.0 — a recall says how the text was handed
 
 The ordinary contract of Listener 2.0.0, on listener-library 0.10.0.
