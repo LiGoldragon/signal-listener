@@ -6,4 +6,4 @@ mod generated;
 pub use generated::*;
 
 /// The declaration that generated this contract and describes it to clients.
-pub const ETHOS: &str = include_str!("../ethos/ordinary.ethos");
+pub const LOGOS: &str = include_str!("../logos/ordinary.logos");

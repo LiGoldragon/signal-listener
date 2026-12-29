@@ -1,5 +1,13 @@
 # Upgrades
 
+## 6.1.0 — the declaration moves to Logos
+
+`logos/ordinary.logos` replaces `ethos/ordinary.ethos`, and the public Rust
+constant `LOGOS` replaces `ETHOS`. The source text, generated contract and
+wire digest are unchanged. The generator is Logos Zero 55.0.0.
+
+This release pairs with listener-library 0.13.1.
+
 ## 6.0.0 — a recording is begun in one way
 
 The ordinary contract of Listener 5.0.0, on listener-library 0.13.0.

@@ -1,11 +1,11 @@
-use ethos_zero::{Actualizing, File, Generating, Potential};
+use logos_zero::{Actualizing, File, Generating, Potential};
 
 fn main() {
     let root = std::path::PathBuf::from(std::env::var_os("CARGO_MANIFEST_DIR").expect("manifest"));
-    let source = std::fs::read_to_string(root.join("ethos/ordinary.ethos")).expect("source");
+    let source = std::fs::read_to_string(root.join("logos/ordinary.logos")).expect("source");
     let file = Potential::<File>::from(source)
         .actualize()
-        .expect("checked Ethos");
+        .expect("checked Logos");
     let generated = file.generate().expect("generated contract");
     assert!(
         generated.omitted.is_empty(),
