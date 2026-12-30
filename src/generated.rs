@@ -115,6 +115,80 @@ pub struct FailedTry {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct LegacyTry {
+    pub backend_name: listener_library::BackendName,
+    pub legacy_reason: LegacyReason,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum LegacyReason {
+    Failure(LegacyFailure),
+    Unsubmitted,
+    Unadmitted,
+    Undecodable,
+    Unanswered,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum LegacyFailure {
+    ProgramUnstarted(listener_library::Detail),
+    ProgramWithoutInput,
+    ProgramUnobserved(listener_library::Detail),
+    TextUnsupplied(listener_library::Detail),
+    ProgramEnded(listener_library::Detail),
+    KeyUnsupplied,
+    AudioUnreadable,
+    DeadlineReached,
+    AddressRefused,
+    ModelInvalid,
+    ExchangeIncomplete,
+    ServiceStatus(i64),
+    ResponseMalformed,
+    LiveUnsupported,
+    FormatInvalid,
+    StallInvalid,
+    ReopeningsInvalid,
+    LiveAudioUnreadable,
+    LiveAddressRefused,
+    LiveEventMalformed,
+    StreamStalled,
+    LiveDeadlineReached,
+    ServiceClosedOpening,
+    ServiceClosedSegments,
+    SessionRejected,
+    Network(listener_library::Detail),
+    Service(listener_library::Detail),
+    RuntimeUnbuilt(listener_library::Detail),
+    BusUnreachable(listener_library::Detail),
+    NotificationFailed(listener_library::Detail),
+    NotificationUnidentified,
+    Described(listener_library::Detail),
+    NothingHeard,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum QualityWarning {
+    EmptyPiece,
+    RepeatedPhrase,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub struct JobView {
     pub job_state: listener_library::JobState,
     pub moment: listener_library::Moment,
@@ -123,6 +197,8 @@ pub struct JobView {
     pub retryability: Retryability,
     pub retry_progress_option: core::option::Option<RetryProgress>,
     pub failed_try_vector: alloc::vec::Vec<FailedTry>,
+    pub legacy_try_vector: alloc::vec::Vec<LegacyTry>,
+    pub quality_warning_vector: alloc::vec::Vec<QualityWarning>,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -140,9 +216,20 @@ pub struct Handed {
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub struct Suspect_Data {
+    pub handed_option: core::option::Option<Handed>,
+    pub quality_warning_vector: alloc::vec::Vec<QualityWarning>,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub enum Retranscription {
     Handed(Handed),
     Untranscribed(alloc::vec::Vec<listener_library::Try>),
+    Suspect(Suspect_Data),
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -307,7 +394,7 @@ impl Answerable for Input {
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-3502741914174387928i64),
+    ::signal::ContractDigest(-3661972876644462844i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]

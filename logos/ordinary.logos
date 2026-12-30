@@ -2,7 +2,7 @@ Signal
 [ :listener_library:JobId :listener_library:Text
   :listener_library:JobState :listener_library:Past :listener_library:UnknownBackend
   :listener_library:Level :listener_library:Handing :listener_library:Try
-  :listener_library:[ Moment Milliseconds BackendName ]
+  :listener_library:[ Moment Milliseconds BackendName Detail ]
   :listener_library:StartDeadline ]
 [ Begin End Cancel Recall RecallJob.JobId Retranscribe.JobId
   Jobs History Subscribe Levels JobViews ]
@@ -20,5 +20,16 @@ Signal
   CompletedPieces.Integer
   RetryProgress.{ Option<BackendName> RetryPhase Transferred CompletedPieces }
   FailedTry.{ Moment Try }
-  JobView.{ JobState Moment Option<Milliseconds> Option<Text> Retryability Option<RetryProgress> ⟦FailedTry⟧ }
-  Handed.{ Text Handing } Retranscription.[ Handed Untranscribed.⟦Try⟧ ] ]
+  LegacyTry.{ BackendName LegacyReason }
+  LegacyReason.[ Failure.LegacyFailure Unsubmitted Unadmitted Undecodable Unanswered ]
+  LegacyFailure.[ ProgramUnstarted.Detail ProgramWithoutInput ProgramUnobserved.Detail
+    TextUnsupplied.Detail ProgramEnded.Detail KeyUnsupplied AudioUnreadable DeadlineReached AddressRefused
+    ModelInvalid ExchangeIncomplete ServiceStatus.Integer ResponseMalformed LiveUnsupported FormatInvalid
+    StallInvalid ReopeningsInvalid LiveAudioUnreadable LiveAddressRefused LiveEventMalformed StreamStalled
+    LiveDeadlineReached ServiceClosedOpening ServiceClosedSegments SessionRejected Network.Detail
+    Service.Detail RuntimeUnbuilt.Detail BusUnreachable.Detail NotificationFailed.Detail
+    NotificationUnidentified Described.Detail NothingHeard ]
+  QualityWarning.[ EmptyPiece RepeatedPhrase ]
+  JobView.{ JobState Moment Option<Milliseconds> Option<Text> Retryability Option<RetryProgress>
+    ⟦FailedTry⟧ ⟦LegacyTry⟧ ⟦QualityWarning⟧ }
+  Handed.{ Text Handing } Retranscription.[ Handed Untranscribed.⟦Try⟧ Suspect.{ Option<Handed> ⟦QualityWarning⟧ } ] ]
