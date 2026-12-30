@@ -2,14 +2,23 @@ Signal
 [ :listener_library:JobId :listener_library:Text
   :listener_library:JobState :listener_library:Past :listener_library:UnknownBackend
   :listener_library:Level :listener_library:Handing :listener_library:Try
+  :listener_library:[ Moment Milliseconds BackendName ]
   :listener_library:StartDeadline ]
 [ Begin End Cancel Recall RecallJob.JobId Retranscribe.JobId
-  Jobs History Subscribe Levels ]
+  Jobs History Subscribe Levels JobViews ]
 [ Begun.Beginning Ended.Ending Cancelled.JobId Recalled.Handed
   JobRecalled.Handed Retranscribed.Retranscription JobsListed.⟦JobState⟧
   HistoryListed.⟦Past⟧ Subscribed.Stream<⟦JobState⟧ JobChange> Level.Stream<Level Level>
+  JobsViewed.⟦JobView⟧
   Refused.[ NothingRecording NothingKept NoBackend UnknownBackend NoSuchJob NoAudio JobState NoMicrophone StartDeadline Unwritable ] ]
 [ JobChange.[ JobState Forgotten.JobId ]
   Beginning.[ JobId Unchanged ] Ending.[ JobId Unchanged ]
   NoSuchJob.JobId NoAudio.JobId
+  Retryability.[ Retryable Unavailable ]
+  RetryPhase.[ Preparing Sending WaitingForText HandingText ]
+  Transferred.Milliseconds
+  CompletedPieces.Integer
+  RetryProgress.{ Option<BackendName> RetryPhase Transferred CompletedPieces }
+  FailedTry.{ Moment Try }
+  JobView.{ JobState Moment Option<Milliseconds> Option<Text> Retryability Option<RetryProgress> ⟦FailedTry⟧ }
   Handed.{ Text Handing } Retranscription.[ Handed Untranscribed.⟦Try⟧ ] ]

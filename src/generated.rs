@@ -57,6 +57,79 @@ pub struct NoAudio(pub listener_library::JobId);
     feature = "datom",
     derive(datom_codec::Datomizable, datom_codec::Compositional)
 )]
+pub enum Retryability {
+    Retryable,
+    Unavailable,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub enum RetryPhase {
+    Preparing,
+    Sending,
+    WaitingForText,
+    HandingText,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct Transferred(pub listener_library::Milliseconds);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Copy, Debug, PartialEq, Eq, PartialOrd, Ord, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct CompletedPieces(pub i64);
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct RetryProgress {
+    pub backend_name_option: core::option::Option<listener_library::BackendName>,
+    pub retry_phase: RetryPhase,
+    pub transferred: Transferred,
+    pub completed_pieces: CompletedPieces,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct FailedTry {
+    pub moment: listener_library::Moment,
+    pub r#try: listener_library::Try,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
+pub struct JobView {
+    pub job_state: listener_library::JobState,
+    pub moment: listener_library::Moment,
+    pub milliseconds_option: core::option::Option<listener_library::Milliseconds>,
+    pub text_option: core::option::Option<listener_library::Text>,
+    pub retryability: Retryability,
+    pub retry_progress_option: core::option::Option<RetryProgress>,
+    pub failed_try_vector: alloc::vec::Vec<FailedTry>,
+}
+#[rustfmt::skip]
+#[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
+#[cfg_attr(
+    feature = "datom",
+    derive(datom_codec::Datomizable, datom_codec::Compositional)
+)]
 pub struct Handed {
     pub text: listener_library::Text,
     pub handing: listener_library::Handing,
@@ -88,6 +161,7 @@ pub enum Input {
     History,
     Subscribe,
     Levels,
+    JobViews,
 }
 #[rustfmt::skip]
 #[derive(rkyv::Archive, rkyv::Serialize, rkyv::Deserialize, Clone, Debug, PartialEq, Eq, Hash)]
@@ -124,6 +198,7 @@ pub enum Output {
     HistoryListed(alloc::vec::Vec<listener_library::Past>),
     Subscribed(signal::Frame<alloc::vec::Vec<listener_library::JobState>, JobChange>),
     Level(signal::Frame<listener_library::Level, listener_library::Level>),
+    JobsViewed(alloc::vec::Vec<JobView>),
     Refused(Refused_Data),
 }
 #[rustfmt::skip]
@@ -166,6 +241,7 @@ pub trait Answering {
         signal::Stream<listener_library::Level, listener_library::Level>,
         Output,
     >;
+    fn job_views(&self) -> core::result::Result<alloc::vec::Vec<JobView>, Output>;
 }
 #[rustfmt::skip]
 pub trait Answerable {
@@ -221,12 +297,17 @@ impl Answerable for Input {
                 nexus.subscribe().map_or_else(Answer::Once, Answer::Subscribed)
             }
             Input::Levels => nexus.levels().map_or_else(Answer::Once, Answer::Level),
+            Input::JobViews => {
+                Answer::Once(
+                    nexus.job_views().map_or_else(|refusal| refusal, Output::JobsViewed),
+                )
+            }
         }
     }
 }
 #[rustfmt::skip]
 pub const DIGEST: ::signal::ContractDigest = ::signal::Handshake::composed(
-    ::signal::ContractDigest(-1690599350442123252i64),
+    ::signal::ContractDigest(-3502741914174387928i64),
     &[::listener_library::DIGEST],
 );
 #[rustfmt::skip]
